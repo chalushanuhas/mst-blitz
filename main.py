@@ -19,25 +19,29 @@ def solve(data):
     edges.sort()
     parent = list(range(n))
     size = [1] * n
+    par = parent
+    sz = size
     total = 0
     taken = 0
     need = n - 1
     for e in edges:
         u = (e >> 16) & 65535
         v = e & 65535
+        if u == v:
+            continue
         ru = u
-        while parent[ru] != ru:
-            parent[ru] = parent[parent[ru]]
-            ru = parent[ru]
+        while par[ru] != ru:
+            par[ru] = par[par[ru]]
+            ru = par[ru]
         rv = v
-        while parent[rv] != rv:
-            parent[rv] = parent[parent[rv]]
-            rv = parent[rv]
+        while par[rv] != rv:
+            par[rv] = par[par[rv]]
+            rv = par[rv]
         if ru != rv:
-            if size[ru] < size[rv]:
+            if sz[ru] < sz[rv]:
                 ru, rv = rv, ru
-            parent[rv] = ru
-            size[ru] += size[rv]
+            par[rv] = ru
+            sz[ru] += sz[rv]
             total += e >> 32
             taken += 1
             if taken == need:
